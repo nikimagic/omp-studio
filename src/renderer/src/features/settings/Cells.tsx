@@ -29,6 +29,9 @@ function naturalWidths(el: HTMLElement): { widths: number[]; controls: number[] 
   const kids = [...el.children] as HTMLElement[];
   const template = el.style.gridTemplateColumns;
   const spans = kids.map((kid) => kid.style.gridColumn);
+  // Keep the scroll range stable while measuring all rows as one line.
+  const oldMin = el.style.minHeight;
+  el.style.minHeight = `${el.getBoundingClientRect().height}px`;
   el.dataset["measuring"] = "";
   el.style.gridTemplateColumns = `repeat(${kids.length}, max-content)`;
   for (const kid of kids) kid.style.gridColumn = "auto";
@@ -39,6 +42,7 @@ function naturalWidths(el: HTMLElement): { widths: number[]; controls: number[] 
   el.style.gridTemplateColumns = template;
   kids.forEach((kid, index) => (kid.style.gridColumn = spans[index] ?? ""));
   delete el.dataset["measuring"];
+  el.style.minHeight = oldMin;
   return { widths, controls };
 }
 
