@@ -855,3 +855,19 @@
 .st-adv-sub .ui-section-head .ui-count {
   margin-left: auto;
 }
+
+/* UI-04. Permit wrapped navigation labels at large font sizes. */
+.st-toc .st-toc-group {
+  height: auto;
+  min-height: var(--control-h-sm);
+  gap: 4px;
+}
+.st-toc .st-toc-item {
+  height: auto;
+  min-height: 26px;
+}
+.st-toc .st-toc-group,
+.st-toc .st-toc-item {
+  padding-block: 3px;
+  overflow-wrap: anywhere;
+}

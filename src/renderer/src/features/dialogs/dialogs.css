@@ -119,3 +119,86 @@
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
 }
+
+/* UI-01. Keep the overlay scrollbar clear of values and bars. */
+.usage-dialog .qm-quota-scroll {
+  padding-inline-end: calc(var(--scrollbar-hit) + 4px);
+}
+.usage-dialog .uq-limits {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-content: center;
+}
+.usage-dialog .uq-limit {
+  align-content: center;
+}
+.usage-dialog .uq-limit-reset {
+  min-width: 0;
+  max-width: 10em;
+}
+.usage-dialog .qm-quota-list {
+  padding-block-end: 4px;
+}
+
+/* UI-02. The composer status is single-line, its popover is not. */
+.usage-context-anchor .ctx-pop {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ctx-pop .ctx-head,
+.ctx-pop .mb-model-head,
+.ctx-pop .mb-grid > div {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.ctx-pop .mb-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  column-gap: 10px;
+}
+.ctx-pop .mb-grid > div {
+  gap: 4px;
+  min-width: 0;
+}
+.ctx-pop .mb-grid > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.ctx-pop .ctx-num {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.ctx-pop .ctx-rows {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.ctx-pop .ctx-row dt {
+  overflow-wrap: anywhere;
+}
+.ctx-pop .ctx-row dd {
+  align-self: center;
+}
+
+/* UI-03. Size the segments to their text. Preserve native keyboard navigation. */
+.mp-ctl:has([data-testid="thinking-segments"] > button:nth-of-type(7)) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1);
+}
+.mp-ctl-body > [data-testid="thinking-segments"].ui-seg {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  height: auto;
+}
+.mp-ctl-body > [data-testid="thinking-segments"] > button {
+  flex: 1 0 auto;
+  min-width: 46px;
+  height: calc(var(--seg-h) - 6px);
+  padding-inline: var(--space-1-5);
+}
+.mp-ctl-body > [data-testid="thinking-segments"] > .ui-seg-thumb {
+  display: none;
+}
+.mp-ctl-body > [data-testid="thinking-segments"].ui-seg > button[aria-checked="true"] {
+  background: var(--control-on);
+  color: var(--text);
+  box-shadow:
+    0 0 0 1px var(--border-subtle),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+}

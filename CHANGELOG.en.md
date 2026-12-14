@@ -13,6 +13,11 @@ How to write it:
 ### Added
 
 - Settings → Advanced now has Russian labels, descriptions, categories and sections, with search in Russian.
+- Revised Russian action labels, terminology and theme names.
+
+### Fixed
+
+- Keep long labels, quota values and reasoning controls visible in narrow layouts. Prevent Advanced settings from jumping back to the top when the active subsection changes.
 
 ## [0.15.1] - 2026-12-13
 
