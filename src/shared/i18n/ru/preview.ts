@@ -29,7 +29,7 @@ export const preview = {
   treeLabel: "Дерево файлов",
   refresh: "Обновить",
   emptyDir: "Папка пуста",
-  truncated: "Список показан не полностью. Отображено элементов: {count}",
+  truncated: "Список неполный. Показано записей: {count}",
   mention: "Вставить ссылку в запрос",
   tabs: "Открытые вкладки просмотра",
   closeTab: "Закрыть {name}",
