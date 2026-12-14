@@ -1,0 +1,592 @@
+[
+  {
+    "key": "usage.refreshInterval",
+    "ids": ["30s", "1m", "5m", "off"],
+    "fingerprint": "2b54774b"
+  },
+  {
+    "key": "modelRoleStorage",
+    "ids": ["global", "project"],
+    "fingerprint": "44f1eb75"
+  },
+  {
+    "key": "steeringMode",
+    "ids": ["all", "one-at-a-time"],
+    "fingerprint": "af9f6f3b"
+  },
+  {
+    "key": "followUpMode",
+    "ids": ["all", "one-at-a-time"],
+    "fingerprint": "362a9655"
+  },
+  {
+    "key": "interruptMode",
+    "ids": ["immediate", "wait"],
+    "fingerprint": "57a64b5d"
+  },
+  {
+    "key": "loop.mode",
+    "ids": ["prompt", "compact", "reset"],
+    "fingerprint": "47023569"
+  },
+  {
+    "key": "completion.notify",
+    "ids": ["on", "off"],
+    "fingerprint": "0018c7db"
+  },
+  {
+    "key": "error.notify",
+    "ids": ["on", "off"],
+    "fingerprint": "b2866f9a"
+  },
+  {
+    "key": "ask.notify",
+    "ids": ["on", "off"],
+    "fingerprint": "8905ec7c"
+  },
+  {
+    "key": "pty.notify",
+    "ids": ["on", "off"],
+    "fingerprint": "0b282357"
+  },
+  {
+    "key": "session.worktreeScope",
+    "ids": ["directory", "repo"],
+    "fingerprint": "8c7c1a7c"
+  },
+  {
+    "key": "power.sleepPrevention",
+    "ids": ["off", "idle", "display", "system"],
+    "fingerprint": "41364588"
+  },
+  {
+    "key": "prewalk.auto",
+    "ids": ["off", "suggest", "on", "escalate"],
+    "fingerprint": "94305355"
+  },
+  {
+    "key": "defaultThinkingLevel",
+    "ids": ["minimal", "low", "medium", "high", "xhigh", "max", "persistent", "auto"],
+    "fingerprint": "b3c75e74"
+  },
+  {
+    "key": "inlineToolDescriptors",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "9e53b6e3"
+  },
+  {
+    "key": "personality",
+    "ids": ["default", "friendly", "pragmatic", "none"],
+    "fingerprint": "98b7ed26"
+  },
+  {
+    "key": "textVerbosity",
+    "ids": ["low", "medium", "high"],
+    "fingerprint": "dce143a0"
+  },
+  {
+    "key": "tier.openai",
+    "ids": ["none", "auto", "default", "flex", "scale", "priority", "ultrafast"],
+    "fingerprint": "2a8d6f6d"
+  },
+  {
+    "key": "tier.anthropic",
+    "ids": ["none", "priority"],
+    "fingerprint": "ed65458e"
+  },
+  {
+    "key": "tier.google",
+    "ids": ["none", "flex", "priority"],
+    "fingerprint": "b6f25305"
+  },
+  {
+    "key": "tier.devin",
+    "ids": ["none", "priority"],
+    "fingerprint": "ff2bda0f"
+  },
+  {
+    "key": "tier.subagent",
+    "ids": ["inherit", "none", "auto", "default", "flex", "scale", "priority", "ultrafast"],
+    "fingerprint": "bb3af686"
+  },
+  {
+    "key": "tier.advisor",
+    "ids": ["inherit", "none", "auto", "default", "flex", "scale", "priority", "ultrafast"],
+    "fingerprint": "5f63ca31"
+  },
+  {
+    "key": "retry.fallbackOn",
+    "ids": ["any", "usage-limit", "except-usage-limit"],
+    "fingerprint": "f19c6ff3"
+  },
+  {
+    "key": "retry.usageReservePolicy",
+    "ids": ["confirm", "auto", "fail-closed"],
+    "fingerprint": "6f4fcd36"
+  },
+  {
+    "key": "retry.fallbackRevertPolicy",
+    "ids": ["cooldown-expiry", "never"],
+    "fingerprint": "d71e4132"
+  },
+  {
+    "key": "providers.anthropic.slowMode",
+    "ids": ["off", "auto"],
+    "fingerprint": "811c9dc5"
+  },
+  {
+    "key": "providers.fireworksTier",
+    "ids": ["standard", "priority"],
+    "fingerprint": "df450815"
+  },
+  {
+    "key": "providers.tinyModelDevice",
+    "ids": [
+      "default",
+      "gpu",
+      "cpu",
+      "mlx",
+      "metal",
+      "webgpu",
+      "cuda",
+      "dml",
+      "coreml",
+      "auto",
+      "wasm",
+      "webnn",
+      "webnn-gpu",
+      "webnn-cpu",
+      "webnn-npu"
+    ],
+    "fingerprint": "5ef624ae"
+  },
+  {
+    "key": "providers.tinyModelDtype",
+    "ids": [
+      "default",
+      "q4",
+      "q4f16",
+      "q8",
+      "fp16",
+      "fp32",
+      "int8",
+      "uint8",
+      "bnb4",
+      "q2",
+      "q2f16",
+      "q1",
+      "q1f16",
+      "auto"
+    ],
+    "fingerprint": "f7ffd30d"
+  },
+  {
+    "key": "providers.autoThinkingMaxEffort",
+    "ids": ["xhigh", "max"],
+    "fingerprint": "e7c955cb"
+  },
+  {
+    "key": "features.unexpectedStopDetection",
+    "ids": ["none", "mechanical", "smart"],
+    "fingerprint": "34276376"
+  },
+  {
+    "key": "providers.kimiApiFormat",
+    "ids": ["auto", "openai", "anthropic"],
+    "fingerprint": "a45e6aa9"
+  },
+  {
+    "key": "providers.openaiWebsockets",
+    "ids": ["auto", "off", "on"],
+    "fingerprint": "35e174ba"
+  },
+  {
+    "key": "providers.cacheRetention",
+    "ids": ["auto", "short", "long", "none"],
+    "fingerprint": "01b7533a"
+  },
+  {
+    "key": "providers.cacheWarming",
+    "ids": ["off", "streaming", "idle"],
+    "fingerprint": "0a41db18"
+  },
+  {
+    "key": "providers.cacheWarmingStrategy",
+    "ids": ["auto", "keepalive", "compact"],
+    "fingerprint": "40152462"
+  },
+  {
+    "key": "providers.openrouterVariant",
+    "ids": ["default", "nitro", "floor", "online", "exacto"],
+    "fingerprint": "20d6a650"
+  },
+  {
+    "key": "live.sleepPrevention",
+    "ids": ["off", "idle", "display"],
+    "fingerprint": "1cb9469f"
+  },
+  {
+    "key": "tts.localVoice",
+    "ids": [
+      "harper",
+      "hadley",
+      "delia",
+      "everly",
+      "easton",
+      "preston",
+      "miles",
+      "trevor",
+      "maeve",
+      "bryony",
+      "edwin",
+      "hugh"
+    ],
+    "fingerprint": "ced480d1"
+  },
+  {
+    "key": "speech.mode",
+    "ids": ["all", "assistant", "yield"],
+    "fingerprint": "4bda1073"
+  },
+  {
+    "key": "speech.voice",
+    "ids": [
+      "harper",
+      "hadley",
+      "delia",
+      "everly",
+      "easton",
+      "preston",
+      "miles",
+      "trevor",
+      "maeve",
+      "bryony",
+      "edwin",
+      "hugh"
+    ],
+    "fingerprint": "d95886a3"
+  },
+  {
+    "key": "providers.fetch",
+    "ids": ["auto", "local", "parallel", "firecrawl", "jina"],
+    "fingerprint": "d5f57f9c"
+  },
+  {
+    "key": "codexResets.autoRedeem5h",
+    "ids": ["unset", "yes", "no"],
+    "fingerprint": "6d4a29df"
+  },
+  {
+    "key": "codexResets.autoRedeemWeekly",
+    "ids": ["unset", "yes", "no"],
+    "fingerprint": "57117e25"
+  },
+  {
+    "key": "claudeResets.autoRedeem5h",
+    "ids": ["unset", "yes", "no"],
+    "fingerprint": "24cf6e68"
+  },
+  {
+    "key": "claudeResets.autoRedeemWeekly",
+    "ids": ["unset", "yes", "no"],
+    "fingerprint": "be2d6435"
+  },
+  {
+    "key": "claudeResets.autoRedeemFable",
+    "ids": ["unset", "yes", "no"],
+    "fingerprint": "e0ebe85f"
+  },
+  {
+    "key": "provider.appendOnlyContext",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "ad69cca3"
+  },
+  {
+    "key": "advisor.syncBacklog",
+    "ids": ["off", "1", "3", "5", "strict"],
+    "fingerprint": "962a12cd"
+  },
+  {
+    "key": "advisor.continueSeverity",
+    "ids": ["nit", "concern", "blocker"],
+    "fingerprint": "8b26383a"
+  },
+  {
+    "key": "advisor.reviewMode",
+    "ids": ["turn", "agent-end"],
+    "fingerprint": "96e57814"
+  },
+  {
+    "key": "snapcompact.systemPrompt",
+    "ids": ["none", "agents-md", "all"],
+    "fingerprint": "51968e81"
+  },
+  {
+    "key": "tools.format",
+    "ids": [
+      "auto",
+      "native",
+      "glm",
+      "hermes",
+      "kimi",
+      "xml",
+      "anthropic",
+      "deepseek",
+      "harmony",
+      "qwen3",
+      "gemini",
+      "gemma",
+      "minimax"
+    ],
+    "fingerprint": "d703f131"
+  },
+  {
+    "key": "snapcompact.shape",
+    "ids": [
+      "auto",
+      "8x8r-bw",
+      "8x8r-sent",
+      "8x8u-bw",
+      "8x8u-sent",
+      "6x6u-bw",
+      "6x6u-sent",
+      "5x8-bw",
+      "5x8-sent",
+      "6x12-dim",
+      "8x13-bw",
+      "8on16-bw",
+      "8on22-bw",
+      "11on16-bw",
+      "cjk16-bw",
+      "doc-8on16-bw",
+      "doc-8on16-sent",
+      "doc-8on16-sent-dim"
+    ],
+    "fingerprint": "f95ea1ae"
+  },
+  {
+    "key": "memory.backend",
+    "ids": ["off", "local", "hindsight", "mnemopi", "sharpshooter"],
+    "fingerprint": "df6eda28"
+  },
+  {
+    "key": "mnemopi.scoping",
+    "ids": ["global", "per-project", "per-project-tagged"],
+    "fingerprint": "37bf98da"
+  },
+  {
+    "key": "mnemopi.embeddingVariant",
+    "ids": ["en", "multilingual"],
+    "fingerprint": "961ce2f5"
+  },
+  {
+    "key": "mnemopi.recallRelevance",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "9ae95e58"
+  },
+  {
+    "key": "mnemopi.llmMode",
+    "ids": ["none", "smol", "remote"],
+    "fingerprint": "d49318a8"
+  },
+  {
+    "key": "hindsight.scoping",
+    "ids": ["global", "per-project", "per-project-tagged"],
+    "fingerprint": "f4173a38"
+  },
+  {
+    "key": "hindsight.retainMode",
+    "ids": ["full-session", "last-turn"],
+    "fingerprint": "55ab37c0"
+  },
+  {
+    "key": "hindsight.recallBudget",
+    "ids": ["low", "mid", "high"],
+    "fingerprint": "811c9dc5"
+  },
+  {
+    "key": "ttsr.judge",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "a955a0c5"
+  },
+  {
+    "key": "ttsr.contextMode",
+    "ids": ["discard", "keep"],
+    "fingerprint": "16b46ce3"
+  },
+  {
+    "key": "ttsr.interruptMode",
+    "ids": ["never", "prose-only", "tool-only", "always"],
+    "fingerprint": "a612da0e"
+  },
+  {
+    "key": "ttsr.repeatMode",
+    "ids": ["once", "after-gap"],
+    "fingerprint": "068fbf0e"
+  },
+  {
+    "key": "edit.mode",
+    "ids": ["apply_patch", "hashline", "patch", "replace", "sloppy", "magic", "none"],
+    "fingerprint": "1cea8983"
+  },
+  {
+    "key": "tools.approvalMode",
+    "ids": ["always-ask", "always-ask-cached", "write", "yolo"],
+    "fingerprint": "27ce15f5"
+  },
+  {
+    "key": "tools.approvalKeys",
+    "ids": ["default", "strict"],
+    "fingerprint": "a41048b0"
+  },
+  {
+    "key": "todo.midRunNudges",
+    "ids": ["off", "capped", "backoff"],
+    "fingerprint": "4488bb32"
+  },
+  {
+    "key": "todo.eager",
+    "ids": ["default", "preferred", "always"],
+    "fingerprint": "0c7ec381"
+  },
+  {
+    "key": "find.enabled",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "a876e083"
+  },
+  {
+    "key": "act.enabled",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "a18dfc4c"
+  },
+  {
+    "key": "computer.takeover",
+    "ids": ["fallback", "foreground", "always", "refuse"],
+    "fingerprint": "353932c5"
+  },
+  {
+    "key": "images.questionRouting",
+    "ids": ["auto", "active"],
+    "fingerprint": "a495d87d"
+  },
+  {
+    "key": "tools.commandDocs",
+    "ids": ["inline", "builtins", "catalog"],
+    "fingerprint": "72e5dca0"
+  },
+  {
+    "key": "dev.autoqaConsent",
+    "ids": ["unset", "granted", "denied"],
+    "fingerprint": "811c9dc5"
+  },
+  {
+    "key": "bash.direnv",
+    "ids": ["auto", "off"],
+    "fingerprint": "31ce7a19"
+  },
+  {
+    "key": "shellMinimizer.sourceOutlineLevel",
+    "ids": ["default", "aggressive"],
+    "fingerprint": "11c65ee6"
+  },
+  {
+    "key": "python.kernelMode",
+    "ids": ["session", "per-call"],
+    "fingerprint": "44b28341"
+  },
+  {
+    "key": "isolation.backend",
+    "ids": ["auto", "apfs", "btrfs", "zfs", "reflink", "overlayfs", "projfs", "block-clone", "rcopy"],
+    "fingerprint": "125454ba"
+  },
+  {
+    "key": "worktree.onStart",
+    "ids": ["off", "ask", "create"],
+    "fingerprint": "618d5969"
+  },
+  {
+    "key": "worktree.onExit",
+    "ids": ["keep", "ask", "remove", "force"],
+    "fingerprint": "5c0a011a"
+  },
+  {
+    "key": "task.isolation.merge",
+    "ids": ["patch", "branch"],
+    "fingerprint": "c21e5acf"
+  },
+  {
+    "key": "task.isolation.commits",
+    "ids": ["generic", "ai"],
+    "fingerprint": "00b5f32a"
+  },
+  {
+    "key": "task.eager",
+    "ids": ["default", "preferred", "always"],
+    "fingerprint": "d8574d52"
+  },
+  {
+    "key": "task.autoParallel",
+    "ids": ["off", "suggest", "on"],
+    "fingerprint": "2c0888c0"
+  },
+  {
+    "key": "task.perCallModel",
+    "ids": ["off", "eval", "on"],
+    "fingerprint": "f74ee701"
+  },
+  {
+    "key": "task.pendingJobs",
+    "ids": ["handoff", "block"],
+    "fingerprint": "667c3399"
+  },
+  {
+    "key": "task.maxEffort",
+    "ids": ["minimal", "low", "medium", "high", "xhigh", "max"],
+    "fingerprint": "b72630ba"
+  },
+  {
+    "key": "title.generator",
+    "ids": ["fork", "tiny"],
+    "fingerprint": "bb21f65d"
+  },
+  {
+    "key": "exa.searchMode",
+    "ids": ["lite", "full"],
+    "fingerprint": "618f7b43"
+  },
+  {
+    "key": "browser.relayBrowser",
+    "ids": ["auto", "chrome", "chrome-beta", "chrome-dev", "chrome-canary", "chromium", "brave", "helium"],
+    "fingerprint": "05210617"
+  },
+  {
+    "key": "disassembler.backend",
+    "ids": ["auto", "ghidra", "ida", "binja", "none"],
+    "fingerprint": "2b190e92"
+  },
+  {
+    "key": "secrets.enabled",
+    "ids": ["auto", "on", "off"],
+    "fingerprint": "4b5667ad"
+  },
+  {
+    "key": "stt.submitTrigger",
+    "ids": ["never", "release", "release-complete", "say-submit"],
+    "fingerprint": "1679ccf9"
+  },
+  {
+    "key": "collab.autoStart",
+    "ids": ["off", "view", "control"],
+    "fingerprint": "676960e3"
+  },
+  {
+    "key": "share.store",
+    "ids": ["blob", "gist"],
+    "fingerprint": "21eb4500"
+  },
+  {
+    "key": "spotlight.thinking",
+    "ids": ["low", "med", "high", "max"],
+    "fingerprint": "811c9dc5"
+  }
+]
