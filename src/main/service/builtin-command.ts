@@ -42,6 +42,7 @@ async function execute(connection: OmpConnection, text: string): Promise<string>
     stop();
   }
   if (failures.length > 0) throw new Error(failures.join("\n"));
+  if (text === "/changelog") return output.join("\n");
   return [...output, ...notices].join("\n");
 }
 

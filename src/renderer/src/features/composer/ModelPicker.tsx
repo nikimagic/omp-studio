@@ -79,6 +79,7 @@ function readRecent(): ModelKey[] {
 }
 
 export interface ModelPickerProps {
+  translationPick?: (option: ModelOption) => void;
   /** 正在生效的模型；表里它带勾，打开时选中的是它。 */
   model: ModelOption | null;
   thinkingLevel: TaskThinkingLevel | null;
@@ -209,14 +210,17 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
 
   // 角色范围里搜索框过滤的是角色（和输入 @ 一样）。
   const roleQuery = scope.kind === "roles" && !query.trimStart().startsWith("@") ? `@${query}` : query;
-  const roleMatches = useMemo(() => filterRoles(view.tabs, roleQuery), [view.tabs, roleQuery]);
+  const roleMatches = useMemo(
+    () => (props.translationPick ? null : filterRoles(view.tabs, roleQuery)),
+    [props.translationPick, view.tabs, roleQuery],
+  );
   const rows = useMemo(
     () => groupModels(models ?? [], query, pinned ?? [], scopeProvider),
     [models, query, pinned, scopeProvider],
   );
   // 全部模型（含给角色选）、没有搜索词时按提供商折叠：打开时只展开正在生效的模型（给角色选时是它现在的模型）所在的那个，
   // 换角色时再展开新模型所在的；收起的提供商里的行不画，方向键也跳过。
-  const collapsible = scope.kind === "all" && !searching && roleMatches === null;
+  const collapsible = !props.translationPick && scope.kind === "all" && !searching && roleMatches === null;
   const [openProviders, setOpenProviders] = useState<ReadonlySet<string>>(new Set());
   const activeProvider = activeModel?.key.provider ?? null;
   useEffect(() => {
@@ -303,6 +307,13 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
   // 用于此任务：先关对话框，切模型、设思考强度在后台按顺序做（omp 的往返不挡界面，失败弹 toast）；给角色选时是写全局 modelRoles。
   const apply = (item: Item | null) => {
     if (item === null) return;
+    if (props.translationPick) {
+      if (item.kind === "model") {
+        props.translationPick(item.option);
+        onClose();
+      }
+      return;
+    }
     if (item.kind === "role") {
       applyRole(item.role);
       return;
@@ -356,7 +367,13 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
   };
 
   const atRoles = roleMatches !== null;
-  const primaryLabel = atRoles ? t("model.pickRole") : roleMode ? t("model.applyRole") : t("model.use");
+  const primaryLabel = props.translationPick
+    ? t("integrations.changelog.apply")
+    : atRoles
+      ? t("model.pickRole")
+      : roleMode
+        ? t("model.applyRole")
+        : t("model.use");
 
   const total = atRoles
     ? view.tabs.length
@@ -549,7 +566,7 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
       size="lg"
       className="mp-dialog"
       testId="model-picker"
-      title={t("model.title")}
+      title={props.translationPick ? t("integrations.changelog.settings") : t("model.title")}
       head={
         <div className="mp-head">
           <TextField
@@ -592,17 +609,21 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
         </div>
       }
       footStart={
-        <Button
-          variant="quiet"
-          icon={<Plus size={14} />}
-          testId="model-add-provider"
-          onClick={() => {
-            onClose();
-            showView("settings", { section: "providers" });
-          }}
-        >
-          {t("model.addProvider")}
-        </Button>
+        props.translationPick ? (
+          <span className="st-muted">{t("integrations.changelog.settings")}</span>
+        ) : (
+          <Button
+            variant="quiet"
+            icon={<Plus size={14} />}
+            testId="model-add-provider"
+            onClick={() => {
+              onClose();
+              showView("settings", { section: "providers" });
+            }}
+          >
+            {t("model.addProvider")}
+          </Button>
+        )
       }
       footer={
         <>
@@ -623,7 +644,8 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
       }
     >
       <nav ref={sideRef} className="mp-side ui-scroll-fade" aria-label={t("model.scopes")}>
-        {scopeButton({ kind: "roles" }, t("model.rolesGroup"), view.tabs.length, "model-scope-roles")}
+        {!props.translationPick &&
+          scopeButton({ kind: "roles" }, t("model.rolesGroup"), view.tabs.length, "model-scope-roles")}
         {scopeButton({ kind: "all" }, t("model.all"), models?.length ?? 0, "model-scope-all")}
         {providers.length > 0 && (
           <p className="mp-scopes-head" aria-hidden="true">
@@ -683,7 +705,7 @@ function ModelPickerBody(props: ModelPickerProps & { open: boolean }) {
         </div>
         <div className="mp-foot">
           {shown !== null && <ModelDetails option={shown} insights={insights} />}
-          {!roleMode && !atRoles && (
+          {!props.translationPick && !roleMode && !atRoles && (
             <>
               {/* 不支持思考的模型没有这一行（不再占一行写"不支持"）；快速模式开关仍在时只留开关 */}
               {shown !== null && (shownLevels.length > 0 || (props.speed && shownIsCurrent)) && (

@@ -93,3 +93,7 @@ omp 19.2.1（2026-11-26，临时 agent 目录 / home，带扩展注册 provider�
 - `test/prompt-enhance-context.test.ts`：最近对话分支回溯与截断、Git 改动文件路径格式化、缺失文件与非 git 目录静默降级、真实临时文件与临时仓库并行采集。
 - `test/e2e/prompt-enhance.e2e.ts`：按钮位置与窄窗排版、禁用条件、流式预览与 `Ctrl+Z` 一步回原文、芯片保留、悬停/右键浮层选风格与自定义要求、`Alt E` 快捷键、改草稿 / 再点 / `Esc` 取消、没有模型的提示、任务运行中 `Esc` 先取消优化不停止任务。
 - `test/prompt-enhance-real-omp.test.ts`（`STUDIO_REAL_OMP=1`）：扩展注册 provider，中英文草稿各一条，语言没变、占位符还在、每次请求没有工具、没有 `sessions/`。
+
+### Release note translation (local UI-10)
+
+The main process reads each note from its own source and verifies its hash. An isolated print invocation uses the explicit translator selection without project context, extensions or tools. The cache key includes component, version, source digest, locale and model. This feature uses a separate picker callback and never writes an OMP role.

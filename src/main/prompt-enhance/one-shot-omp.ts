@@ -6,9 +6,9 @@ import { getOmpExecutable } from "../omp-manager/index.ts";
 import { parseTestOmpOverride, prependToPath } from "../omp/launch-args.ts";
 
 export async function oneShotOmp(
-  testOverrideEnv: "STUDIO_TEST_ENHANCE_OMP" | "STUDIO_TEST_PET_OMP",
+  testOverrideEnv?: "STUDIO_TEST_ENHANCE_OMP" | "STUDIO_TEST_PET_OMP",
 ): Promise<OmpCommand> {
-  const override = app.isPackaged ? undefined : process.env[testOverrideEnv];
+  const override = app.isPackaged || !testOverrideEnv ? undefined : process.env[testOverrideEnv];
   if (override) {
     const parsed = parseTestOmpOverride(override);
     return { command: parsed.command, args: parsed.args, env: { ...process.env } };

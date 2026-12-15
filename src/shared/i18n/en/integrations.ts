@@ -115,6 +115,16 @@ export const integrations = {
   "memory.note": "Building memory calls a model and may cost money",
 
   "changelog.title": "Changelog",
+  "changelog.translate": "Translate",
+  "changelog.settings": "Choose a translation model",
+  "changelog.apply": "Use for translation",
+  "changelog.original": "Original",
+  "changelog.busy": "Translating…",
+  "changelog.failure": "Could not translate. Try again or choose another model.",
+  "changelog.cost":
+    "The release notes for this version will be sent to the selected model. This may count against your quota or incur charges.",
+  "changelog.translated": "Translation",
+  "changelog.missing": "Choose a translation model first",
 
   "slash.mcp": "Manage MCP servers (opens Settings → Integrations)",
   "slash.ssh": "Manage SSH hosts (opens Settings → Integrations)",

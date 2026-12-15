@@ -1159,6 +1159,13 @@ export interface BrowserState {
 
 export interface StudioInvokeApi {
   // 应用
+  translateNotes(
+    component: "studio" | "omp",
+    version: string,
+    digest: string,
+    model: ModelKey,
+    confirmed: boolean,
+  ): Promise<string | null>;
   getAppInfo(): Promise<AppInfo>;
   getSettings(): Promise<StudioSettings>;
   setLocale(preference: LocalePreference): Promise<void>;
@@ -1852,6 +1859,7 @@ export const previewUrl = (token: string) => `${previewScheme}://${token}/`;
  * `satisfies Record<keyof …>` 保证与接口逐个对齐：漏一个或多一个都编译失败。
  */
 export const invokeNames = {
+  translateNotes: true,
   getAppInfo: true,
   getSettings: true,
   setLocale: true,

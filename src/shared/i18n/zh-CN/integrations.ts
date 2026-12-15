@@ -113,6 +113,15 @@ export const integrations = {
   "memory.note": "生成记忆会调用模型，可能产生费用",
 
   "changelog.title": "更新日志",
+  "changelog.translate": "翻译",
+  "changelog.settings": "选择翻译模型",
+  "changelog.apply": "设为翻译模型",
+  "changelog.original": "原文",
+  "changelog.busy": "正在翻译…",
+  "changelog.failure": "翻译失败。请重试或选择其他模型。",
+  "changelog.cost": "此版本的更新日志将发送给所选模型。请求可能消耗额度或产生费用。",
+  "changelog.translated": "译文",
+  "changelog.missing": "请先选择翻译模型",
 
   "slash.mcp": "管理 MCP 服务器（打开设置 → 集成）",
   "slash.ssh": "管理 SSH 主机（打开设置 → 集成）",

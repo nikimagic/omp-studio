@@ -10,6 +10,10 @@ How to write it:
 
 ## [Unreleased]
 
+### Added
+
+- In About, choose a translation model for release notes and switch between the translation and the original.
+
 ### Fixed
 
 - In Settings → About, update buttons stay below their version details so long labels no longer cover adjacent controls.
