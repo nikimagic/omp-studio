@@ -308,17 +308,85 @@
 .st-cells .ui-row-control > .ui-field:not(.ui-number, .ui-select) {
   width: 100%;
 }
-/* 关于页的版本（omp-studio、omp 各一格）：最多两列（每列至少半宽）；内容宽（版本 + 徽标 + 说明 + 按钮），放不下时在控件列里折行。
-   两格左右并排、不上下叠，标签列不用对齐，按标签自己的宽，内容紧跟标签（版本号不推到格子最右）。 */
+/* Keep each product’s actions together, below its version and source. */
 .st-cells.st-pair {
-  --st-label-min: 0px;
-  grid-template-columns: repeat(auto-fill, minmax(max(min(var(--cell-min), 100%), calc(50% - var(--space-6))), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
 }
-.st-cells.st-pair .ui-row {
-  grid-template-columns: max-content auto minmax(0, 1fr);
+.st-cells.st-pair > .ui-row {
+  display: flex;
+  reading-flow: flex-visual;
+  flex-wrap: wrap;
+  gap: 4px var(--space-2);
+  align-content: flex-start;
+  align-items: center;
+  padding-block: 12px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
-.st-cells.st-pair .ui-row > .ui-row-control {
-  justify-self: start;
+.st-cells.st-pair .ui-row-control,
+.st-about-line {
+  display: contents;
+}
+.st-pair .ui-row-label {
+  min-width: 108px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  font-weight: var(--fw-medium);
+}
+.st-pair .ui-row::after {
+  content: "";
+  order: 1;
+  flex-basis: 100%;
+  height: 0;
+}
+.st-pair .ui-row-control button {
+  order: 2;
+  max-width: 100%;
+}
+.st-pair .ui-row-control .st-take-over {
+  order: 0;
+}
+.st-pair :is(.cfg-note, .st-update-bar, .st-omp-status) {
+  order: 3;
+  flex-basis: 100%;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.st-pair .st-mono {
+  min-width: 62px;
+  overflow-wrap: anywhere;
+}
+.st-pair :is(.ui-badge, .st-update-status, .st-omp-status) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.st-pair + .st-rows {
+  --row-label-w: 108px;
+  margin-top: 12px;
+}
+.st-pair + .st-rows > .ui-row {
+  grid-template-columns: var(--row-label-w) minmax(0, 1fr);
+}
+.st-pair + .st-rows .st-path {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.st-cells.st-troubleshoot {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  column-gap: var(--space-10);
+}
+@container (min-width: 975px) {
+  .st-cells.st-pair {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    column-gap: var(--space-10);
+  }
+  .st-pair .ui-row-label {
+    min-width: 0;
+  }
 }
 
 /* 模型页的角色表（ModelsSection）：一行两个角色格，按阅读顺序从左到右填；分隔线和格子一样。默认思考强度不在表里，是表上面的一格普通设置。
@@ -451,24 +519,6 @@
   font-size: var(--fs-xs);
   line-height: var(--lh-xs);
 }
-/* 关于页"版本 · 更新状态 · 按钮"：不折行，窄时只省略状态 */
-.st-about-line {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  min-width: 0;
-}
-.st-about-line > * {
-  flex: none;
-}
-.st-about-line > .st-update-status {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .st-error-text {
   color: var(--st-error);
   font-size: var(--fs-base);

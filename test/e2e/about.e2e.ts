@@ -17,6 +17,7 @@ test("关于页显示当前版本；开发版不检查更新（原因在灰着�
     await page.keyboard.press("Control+Comma");
     await page.getByTestId("settings-nav-about").click();
 
+    await setLocaleTheme(page, "zh-CN", "light");
     await expect(page.getByTestId("app-version")).toHaveText(version);
     await expect(page.getByTestId("update-check")).toBeDisabled();
     await expect(page.getByTestId("update-check")).toHaveAttribute("title", /不检查更新/);
@@ -41,6 +42,10 @@ test("关于页显示当前版本；开发版不检查更新（原因在灰着�
     for (const locale of ["zh-CN", "ru", "en"] as const) {
       await setLocaleTheme(page, locale, "light");
       await expectNoOverflow(page.getByTestId("about-info"));
+      const versionBox = await page.getByTestId("app-version").boundingBox();
+      const actionBox = await page.getByTestId("update-check").boundingBox();
+      if (!versionBox || !actionBox) throw new Error("Missing version controls");
+      expect(actionBox.y).toBeGreaterThan(versionBox.y + versionBox.height);
     }
   } finally {
     await launched.close();

@@ -73,7 +73,6 @@ function StudioUpdate() {
     <Row label={label} testId="about-info">
       {() => (
         <>
-          {/* 版本、状态、按钮一行：放不下时状态省略（全文在悬停提示里），按钮不被挤到下一行 */}
           <span className="st-about-line">
             <span className="st-mono" data-testid="app-version">
               {info.version}

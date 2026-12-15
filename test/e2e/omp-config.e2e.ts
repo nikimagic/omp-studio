@@ -239,7 +239,8 @@ test("设置页排版：内容随窗口变宽、格子多列（备用模型、�
     expect(Math.abs(recall.y - backend.y)).toBeLessThan(3);
     expect(recall.x).toBeGreaterThan(backend.x + 100);
 
-    // 关于：omp-studio 和 omp 两行版本并排。
+    // 关于：宽窗口并排，窄窗口改为上下排列。
+    await page.setViewportSize({ width: 1500, height: 900 });
     await page.getByTestId("settings-nav-about").click();
     await expect(page.getByTestId("omp-info")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("about-info")).toBeVisible();
@@ -248,6 +249,10 @@ test("设置页排版：内容随窗口变宽、格子多列（备用模型、�
     const omp = await rectOf(page, "omp-info");
     expect(Math.abs(omp.y - studio.y)).toBeLessThan(3);
     expect(omp.x).toBeGreaterThan(studio.x + 100);
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await sectionSettled(page);
+    const narrow = await rectOf(page, "about-info");
+    expect((await rectOf(page, "omp-info")).y).toBeGreaterThanOrEqual(narrow.y + narrow.height - 1);
 
     // 高级：右栏的项两列排。
     await page.getByTestId("settings-nav-advanced").click();
@@ -281,7 +286,9 @@ test("设置页排版：内容随窗口变宽、格子多列（备用模型、�
         await page.getByTestId(`settings-nav-${section}`).click();
         await expect(page.locator(".ui-row").first()).toBeVisible({ timeout: 30_000 });
         await page.setViewportSize({ width: 900, height: 800 });
-        await expectNoOverflow(page.locator(".settings-content"));
+        await test.step(locale + " / " + section, async () => {
+          await expectNoOverflow(page.locator(".settings-content"));
+        });
       }
     }
   } finally {

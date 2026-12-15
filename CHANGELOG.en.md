@@ -10,6 +10,10 @@ How to write it:
 
 ## [Unreleased]
 
+### Fixed
+
+- In Settings → About, update buttons stay below their version details so long labels no longer cover adjacent controls.
+
 ## [0.15.2] - 2026-12-14
 
 ### Added

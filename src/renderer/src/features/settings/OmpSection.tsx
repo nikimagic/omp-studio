@@ -115,10 +115,12 @@ export function OmpSection({ studio }: { studio: ReactNode }) {
               </span>
               <Badge testId="omp-source">{sourceLabel(source, t)}</Badge>
               {ready.availableVersion ? (
-                <span data-testid="omp-available">{t("omp.newVersion", { version: ready.availableVersion })}</span>
+                <span className="st-omp-status" data-testid="omp-available">
+                  {t("omp.newVersion", { version: ready.availableVersion })}
+                </span>
               ) : (
                 checked !== null && (
-                  <span className="st-muted" data-testid="omp-update-status">
+                  <span className="st-muted st-omp-status" data-testid="omp-update-status">
                     {checked.installedVersion
                       ? t("omp.updatedTo", { version: checked.installedVersion })
                       : t("omp.upToDate")}
@@ -151,6 +153,7 @@ export function OmpSection({ studio }: { studio: ReactNode }) {
                   loading={busy === "takeover"}
                   disabled={busy !== null}
                   onClick={() => setConfirmTakeover(true)}
+                  className="st-take-over"
                   testId="omp-take-over"
                 >
                   {t("omp.takeover.switch")}

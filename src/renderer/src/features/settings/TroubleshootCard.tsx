@@ -4,13 +4,12 @@ import { useT } from "../../i18n/use-t.ts";
 import { reportError } from "../../ui/errors.ts";
 import { Button, Row } from "../../ui/controls.tsx";
 import { useAsyncAction } from "./use-async-action.ts";
-import { Cells } from "./Cells.tsx";
 
 export function TroubleshootCard() {
   const t = useT();
   const { busy: exporting, run } = useAsyncAction((error) => reportError(t, error));
   return (
-    <Cells testId="about-troubleshoot">
+    <div className="st-cells st-troubleshoot" data-testid="about-troubleshoot">
       <Row label={t("settings.about.logs")}>
         {(labelId) => (
           <Button
@@ -36,6 +35,6 @@ export function TroubleshootCard() {
           </Button>
         )}
       </Row>
-    </Cells>
+    </div>
   );
 }
